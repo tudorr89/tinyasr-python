@@ -98,6 +98,42 @@ build `lib/`, download the models, create `.venv`.
 `transcribe.py` accepts anything soundfile or ffmpeg can read (wav, mp3, m4a, ogg, flac) and
 resamples to 16 kHz mono for you.
 
+### Windows: building the Rust library by hand
+
+`setup.py` already runs the build for you (see the cargo line below). Do it by hand when you want
+the library without the setup script, a static lib for C/C++, or to see what failed:
+
+1. Install **Rust for Windows** (`rustup`, toolchain `stable-x86_64-pc-windows-msvc`) and the
+   **Visual Studio Build Tools** with the "Desktop development with C++" workload — that is what
+   provides the linker `link.exe` (or choose the `stable-x86_64-pc-windows-gnu` toolchain with MSYS2
+   instead). Upstream has no Windows docs of its own: the tinyasr README only shows
+   `cargo build --release --features c-api` (Unix-style), the repo has no CI, no `.bat`/`.ps1` and no
+   prebuilt releases. The only Windows-related history is the closed issue
+   [#1](https://github.com/dkaraush/tinyasr/issues/1) (Windows ARM64 `sdot` detection via
+   `IsProcessorFeaturePresent`, and a `rust_eh_personality` LNK2005 clash fixed for staticlibs).
+   The crate is std-only with zero dependencies, and its OS-specific bits (thread affinity) are
+   Linux/Android `cfg`s that fall back elsewhere, so an x86_64 MSVC build works.
+2. Build the shared library (produces `target\release\tinyasr.dll`) — from `cmd` or PowerShell:
+
+```powershell
+git clone https://github.com/dkaraush/tinyasr
+cd tinyasr
+git checkout c2e03f26442ab2e4b9e14c3919a85eede2f86d84    # same commit setup.py pins
+cargo rustc --lib --release --features c-api --crate-type cdylib
+mkdir ..\tinyasr-python\lib -Force
+copy target\release\tinyasr.dll ..\tinyasr-python\lib\
+```
+
+3. Models and `.venv`: run `setup.bat` once — it sees `lib\tinyasr.dll`, skips the build and only
+   downloads the four model files and creates the venv. (`tinyasr.py` looks for `lib\tinyasr.dll` on
+   `win32`; `TINYASR_LIB` overrides the path.)
+
+For a C/C++ program instead of Python, build a static library with
+`cargo rustc --lib --release --features c-api --crate-type staticlib` — it gives
+`target\release\tinyasr.lib` on the MSVC toolchain (`libtinyasr.a` on the GNU one) — and include
+`include\tinyasr.h`. A PyPI package `tinyasr` 0.2.0 exists (community, not upstream), but it ships
+only macOS arm64 and Linux x86_64 wheels — there is no Windows wheel, hence the build.
+
 ## Using it from Python
 
 ### One finished recording
