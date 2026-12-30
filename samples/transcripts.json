@@ -1,0 +1,38 @@
+[
+  {
+    "file": "ro_01.wav",
+    "lang": "ro",
+    "source": "FLEURS ro_ro test, speaker 1980",
+    "text": "Mai apoi, el a fost transferat la Spitalul Addenbrooke din Cambridge."
+  },
+  {
+    "file": "ro_02.wav",
+    "lang": "ro",
+    "source": "FLEURS ro_ro test, speaker 1980",
+    "text": "Urmați totuși sfaturile autorităților, respectați toate semnele și acordați o atenție sporită avertismentelor de siguranță."
+  },
+  {
+    "file": "ro_03.wav",
+    "lang": "ro",
+    "source": "FLEURS ro_ro test, speaker 1986",
+    "text": "Croazierele din Sankt Petersburg includ și timp petrecut în oraș. Pasagerii croazierei sunt scutiți de obligația de a-și obține viză (vedeți condițiile)."
+  },
+  {
+    "file": "en_01.wav",
+    "lang": "en",
+    "source": "FLEURS en_us test, speaker 1234",
+    "text": "The governor's office said nineteen of the injured were police officers."
+  },
+  {
+    "file": "en_02.wav",
+    "lang": "en",
+    "source": "FLEURS en_us test, speaker 861",
+    "text": "However, that is not true. Although there is something written on the back of the document, it is not a treasure map."
+  },
+  {
+    "file": "en_03.wav",
+    "lang": "en",
+    "source": "FLEURS en_us test, speaker 1980",
+    "text": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one-hundred percent certainty."
+  }
+]

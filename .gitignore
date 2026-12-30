@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtualenv
+.venv/
+
+# Setup build dir + built shared library (rebuilt by setup.sh / setup.py)
+.build/
+lib/*.dylib
+lib/*.so
+lib/*.dll
+lib/*.dll.lib
+lib/*.pdb
+
+# Models (downloaded by setup.sh / setup.py)
+models/*.tzf
+models/*.onnx
+models/*.tpar
+
+# OS
+.DS_Store
+Thumbs.db
